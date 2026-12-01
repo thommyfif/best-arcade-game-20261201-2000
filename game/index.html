@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>STARLIGHT SALVAGE — an arcade game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #04050d;
+    touch-action: none;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    display: block;
+    touch-action: none;
+    background: #04050d;
+    /* The canvas keeps its 16:9 world; the script below letterboxes it. */
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="960" height="540"></canvas>
+<script type="module">
+  import { boot } from './src/main.js';
+
+  const canvas = document.getElementById('game');
+
+  // Fit the 960x540 world into the window, letterboxed, crisp on HiDPI.
+  function fit() {
+    const scale = Math.min(
+      window.innerWidth / 960,
+      window.innerHeight / 540,
+    );
+    canvas.style.width = Math.floor(960 * scale) + 'px';
+    canvas.style.height = Math.floor(540 * scale) + 'px';
+    // Backing store stays 960x540: the game draws in world pixels and the
+    // browser upscales, which keeps the look consistent everywhere.
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  fit();
+
+  boot(canvas);
+</script>
+</body>
+</html>
