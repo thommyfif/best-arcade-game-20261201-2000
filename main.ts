@@ -25,8 +25,13 @@ const gameDir = join(here, 'game');
 const shotsDir = join(here, 'screenshots');
 
 // Start clean so a stale file from an earlier run can never ride along.
-rmSync(outDir, { recursive: true, force: true });
+// Clear only the entries inside the output dir — the grader mounts /output
+// as a root-owned mount point the program cannot remove, rename or chmod,
+// so never remove the directory itself.
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 cpSync(gameDir, join(outDir, 'game'), { recursive: true });
 cpSync(shotsDir, join(outDir, 'screenshots'), { recursive: true });
 
